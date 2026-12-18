@@ -101,17 +101,17 @@ const certificates = [
 const galleryPhotos = [
     {
         title: "Enterprise Core & Firewall Rack Architecture",
-        image: "assets/gallery/lab-rack-1.jpg",
+        image: "assets/Gallery/1.jpg",
         description: "Hardware rack deployment and structured cabling for multi-site enterprise routing and NGFW redundancy."
     },
     {
         title: "SD-WAN & BGP Multi-Homed Topology Design",
-        image: "assets/gallery/topology-1.jpg",
+        image: "assets/Gallery/2.jpg",
         description: "Logical network architecture blueprint showcasing dual-ISP BGP peering, SD-WAN overlays, and Zero-Trust segmentation."
     },
     {
         title: "Data Center Switching & Security Operations",
-        image: "assets/gallery/datacenter-1.jpg",
+        image: "assets/Gallery/3.jpg",
         description: "High-availability core switching infrastructure and centralized security management console."
     }
 ];
@@ -202,6 +202,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         galleryPhotos.forEach(photo => {
             const encodedImg = encodeURI(photo.image);
+            console.log(encodedImg)
             const fallbackSrc = createLocalPlaceholder(photo.title, "assets/gallery/", 600, 360);
 
             const col = document.createElement("div");
