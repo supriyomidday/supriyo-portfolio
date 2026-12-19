@@ -22,7 +22,7 @@ const certificates = [
         credentialId: "CCIE #65136",
         category: "security",
         logo: "assets/Logo/ccie_security.jpg",
-        pdf: "assets/certificatesdetails/CCIE Security certificate.pdf",
+        pdf: "assets/certificatedetails/CCIE_Security_certificate.pdf",
         description: "Expert-level certification validating end-to-end architecture, deployment, and troubleshooting of complex enterprise security solutions."
     },
     {
@@ -32,7 +32,7 @@ const certificates = [
         credentialId: "Cisco Certified",
         category: "security",
         logo: "assets/Logo/Cisco_Specialist_Security.jpg",
-        pdf: "assets/certificatesdetails/Cisco Certified Network Professional Security.pdf",
+        pdf: "assets/certificatedetails/Cisco_Certified_Network_Professional_Enterprise_certificate.pdf",
         description: "Professional-level validation in securing enterprise networks across firewalls, VPNs, identity services, and threat defense."
     },
     {
@@ -42,7 +42,7 @@ const certificates = [
         credentialId: "PCNSE",
         category: "security",
         logo: "assets/Logo/Palo Alto PCNSE.jpg",
-        pdf: "assets/certificatesdetails/PCNSE Cert.pdf",
+        pdf: "assets/certificatedetails/PCNSE_Cert.pdf",
         description: "Validated expertise in designing, deploying, configuring, maintaining, and troubleshooting Palo Alto Next-Generation Firewalls."
     },
     {
@@ -52,17 +52,17 @@ const certificates = [
         credentialId: "SCOR Specialist",
         category: "enterprise",
         logo: "assets/Logo/Cisco_Specialist_Security.jpg",
-        pdf: "assets/certificatesdetails/Cisco Certified Specialist - Security Core.pdf",
+        pdf: "assets/certificatedetails/Cisco_Certified_Specialist_Security_Core_certificate.pdf",
         description: "Specialized certification covering core security technologies including network security, cloud security, and endpoint protection."
     },
     {
         id: "ccs-enterprise-core",
-        title: "Cisco Certified Specialist - Enterprise Core",
+        title: "Cisco_Certified_Specialist_Enterprise_Core",
         issuer: "Cisco Systems",
         credentialId: "ENCOR Specialist",
         category: "enterprise",
         logo: "assets/Logo/CCNP_Enterprise.jpg",
-        pdf: "assets/certificatesdetails/Cisco Certified Specialist - Enterprise Core.pdf",
+        pdf: "assets/certificatedetails/Cisco_Certified_Specialist_Enterprise_Core_certificate.pdf",
         description: "Validated knowledge of implementing core enterprise network technologies including dual-stack architecture, virtualization, and assurance."
     },
     {
@@ -72,7 +72,7 @@ const certificates = [
         credentialId: "ENARSI Specialist",
         category: "enterprise",
         logo: "assets/Logo/Cisco_Specialist_Enterprise.jpg",
-        pdf: "assets/certificatesdetails/Cisco Certified Specialist - Enterprise Advanced Infrastructure Implementation.pdf",
+        pdf: "assets/certificatedetails/Cisco_Certified_Specialist _Enterprise_Advanced_Infrastructure_certificate.pdf",
         description: "Specialized proficiency in implementing and troubleshooting advanced routing technologies including Layer 3 VPN, EIGRP, OSPF, and BGP."
     },
     {
@@ -82,7 +82,7 @@ const certificates = [
         credentialId: "ENSDWI Specialist",
         category: "enterprise",
         logo: "assets/Logo/Cisco_Specialist_Enterprise.jpg",
-        pdf: "assets/certificatesdetails/Cisco Certified Specialist - Enterprise SD-WAN Implementation.pdf",
+        pdf: "assets/certificatedetails/Cisco_Certified_Specialist_Enterprise_SD_WAN_certificate.pdf",
         description: "Validated expertise in designing, deploying, configuring, and managing Cisco SD-WAN solutions in large-scale live networks."
     },
     {
@@ -91,8 +91,8 @@ const certificates = [
         issuer: "AXELOS / PeopleCert",
         credentialId: "IT Service Management",
         category: "management",
-        logo: "assets/Logo/ITIL4_Foundation.jpg",
-        pdf: "assets/certificatesdetails/ITIL.pdf",
+        logo: "assets/Logo/ITIL-4-Foundation.png",
+        pdf: "assets/certificatedetails/ITIL.pdf",
         description: "Industry-standard framework for aligning IT infrastructure operations and service delivery with enterprise business goals."
     }
 ];
@@ -158,19 +158,19 @@ document.addEventListener("DOMContentLoaded", () => {
             const col = document.createElement("div");
             col.className = "col-md-6 col-lg-3";
             col.innerHTML = `
-                <div class="card h-100 border rounded-4 shadow-sm interactive-card overflow-hidden">
-                    <div class="cert-logo-box">
-                        <span class="badge bg-light text-dark border position-absolute top-0 end-0 m-2">
-                            <i class="bi bi-file-earmark-pdf-fill text-danger me-1"></i>PDF
-                        </span>
-                        <img src="${encodedLogo}" alt="${cert.title}" loading="lazy">
-                    </div>
-                    <div class="card-body d-flex flex-column p-3">
-                        <span class="badge bg-primary-subtle text-primary align-self-start mb-2">${cert.credentialId}</span>
-                        <h6 class="fw-bold mb-1">${cert.title}</h6>
-                        <p class="small text-muted mt-auto mb-0">${cert.issuer}</p>
-                    </div>
+            <div role="button" class="card h-100 border rounded-4 shadow-sm interactive-card overflow-hidden">
+                <div class="cert-logo-box">
+                    <span class="badge bg-light text-dark border position-absolute top-0 end-0 m-2">
+                        <i class="bi bi-file-earmark-pdf-fill text-danger me-1"></i>PDF
+                    </span>
+                    <img src="${encodedLogo}" alt="${cert.title}" loading="lazy" class="w-100 h-100">
                 </div>
+                <div class="card-body d-flex flex-column p-3">
+                    <span class="badge bg-primary-subtle text-primary align-self-start mb-2">${cert.credentialId}</span>
+                    <h6 class="fw-bold mb-1">${cert.title}</h6>
+                    <p class="small text-muted mt-auto mb-0">${cert.issuer}</p>
+                </div>
+            </div>
             `;
 
             const img = col.querySelector("img");
@@ -209,7 +209,7 @@ document.addEventListener("DOMContentLoaded", () => {
             col.className = "col-md-6 col-lg-4";
             col.innerHTML = `
                 <div class="card h-100 border rounded-4 shadow-sm interactive-card overflow-hidden">
-                    <img src="${encodedImg}" alt="${photo.title}" class="gallery-thumb" loading="lazy">
+                    <img src="${encodedImg}" alt="${photo.title}" class="gallery-thumb w-100 h-100 p-2" loading="lazy">
                     <div class="card-body">
                         <h6 class="fw-bold mb-1">${photo.title}</h6>
                         <p class="small text-muted mb-0">${photo.description}</p>
@@ -287,3 +287,6 @@ document.addEventListener("DOMContentLoaded", () => {
     renderCertificates();
     renderGallery();
 });
+
+
+AOS.init();
