@@ -464,9 +464,7 @@
     <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="vendor/aos/js/aos.js"></script>
     <script>
-    const script = document.createElement('script');
-    script.src = 'js/main.js?v=' + Date.now();
-    document.body.appendChild(script);
+    document.write('<script src="js/main.js?v=' + Date.now() + '"><\/script>');
     </script>
 </body>
 </html>
