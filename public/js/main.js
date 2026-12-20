@@ -209,7 +209,7 @@ document.addEventListener("DOMContentLoaded", () => {
             col.className = "col-md-6 col-lg-4";
             col.innerHTML = `
                 <div class="card h-100 border rounded-4 shadow-sm interactive-card overflow-hidden">
-                    <img src="${encodedImg}" alt="${photo.title}" class="gallery-thumb w-100 h-100 p-2" loading="lazy">
+                    <img src="${encodedImg}" alt="${photo.title}" class="gallery-thumb w-100 h-auto p-2" loading="lazy">
                     <div class="card-body">
                         <h6 class="fw-bold mb-1">${photo.title}</h6>
                         <p class="small text-muted mb-0">${photo.description}</p>
@@ -286,7 +286,103 @@ document.addEventListener("DOMContentLoaded", () => {
 
     renderCertificates();
     renderGallery();
-});
+    });
+
+    // 8. AOS Initialization
+    AOS.init();
 
 
-AOS.init();
+    // =========================================================
+    // CONTACT FORM SUBMISSION
+    // =========================================================
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const contactForm = document.getElementById("contactForm");
+        const feedbackEl = document.getElementById("formFeedback");
+
+        if (contactForm) {
+            contactForm.addEventListener("submit", async function (e) {
+                e.preventDefault();
+
+                const form = this;
+                const submitBtn = form.querySelector('button[type="submit"]');
+                if (!submitBtn) return;
+
+                // Reset feedback message
+                if (feedbackEl) {
+                    feedbackEl.textContent = "";
+                    feedbackEl.className = "small";
+                }
+
+                // Browser validation
+                if (!form.checkValidity()) {
+                    form.classList.add("was-validated");
+                    return;
+                }
+
+                const nameInput = document.getElementById("fullName");
+                const emailInput = document.getElementById("corporateEmail");
+                const subjectInput = document.getElementById("subject");
+                const messageInput = document.getElementById("message");
+
+                if (!nameInput || !emailInput || !subjectInput || !messageInput) {
+                    console.error("Required contact form fields are missing.");
+                    return;
+                }
+
+                const originalBtnText = submitBtn.innerHTML;
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span> Sending...';
+
+                try {
+                    const formData = new FormData();
+                    formData.append("name", nameInput.value.trim());
+                    formData.append("email", emailInput.value.trim());
+                    formData.append("subject", subjectInput.value.trim());
+                    formData.append("message", messageInput.value.trim());
+
+                    const response = await fetch("contact-handler.php", {
+                        method: "POST",
+                        body: formData,
+                        credentials: "same-origin"
+                    });
+
+                    const responseText = await response.text();
+                    let data;
+
+                    try {
+                        data = JSON.parse(responseText);
+                    } catch (jsonError) {
+                        console.error("Contact handler raw response:", responseText);
+                        throw new Error("Invalid server response.");
+                    }
+
+                    const isSuccess = data.status === "success" || data.success === true;
+
+                    if (response.ok && isSuccess) {
+                        if (feedbackEl) {
+                            feedbackEl.className = "small text-info fw-semibold";
+                            feedbackEl.textContent = data.message || "Thank you! Your message has been sent.";
+                        }
+                        form.reset();
+                        form.classList.remove("was-validated");
+                    } else {
+                        if (feedbackEl) {
+                            feedbackEl.className = "small text-danger fw-semibold";
+                            feedbackEl.textContent = data.message || "Unable to send your message.";
+                        }
+                    }
+                } catch (error) {
+                    console.error("Contact form submission error:", error);
+                    if (feedbackEl) {
+                        feedbackEl.className = "small text-danger fw-semibold";
+                        feedbackEl.textContent = "Server error. Please try again later.";
+                    }
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalBtnText;
+                }
+            });
+        }
+    });
+
