@@ -296,14 +296,14 @@ document.addEventListener("DOMContentLoaded", () => {
     // CONTACT FORM SUBMISSION
     // =========================================================
 
-    document.addEventListener("DOMContentLoaded", function () {
+    // document.addEventListener("DOMContentLoaded", function () {
         const contactForm = document.getElementById("contactForm");
         const feedbackEl = document.getElementById("formFeedback");
 
         if (contactForm) {
             contactForm.addEventListener("submit", async function (e) {
                 e.preventDefault();
-
+                console.log("Form Submitted")
                 const form = this;
                 const submitBtn = form.querySelector('button[type="submit"]');
                 if (!submitBtn) return;
@@ -325,6 +325,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 const subjectInput = document.getElementById("subject");
                 const messageInput = document.getElementById("message");
 
+                console.log(nameInput.value)
+                console.log(emailInput.value)
+                console.log(subjectInput.value)
+                console.log(messageInput.value)
+
+
                 if (!nameInput || !emailInput || !subjectInput || !messageInput) {
                     console.error("Required contact form fields are missing.");
                     return;
@@ -340,6 +346,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     formData.append("email", emailInput.value.trim());
                     formData.append("subject", subjectInput.value.trim());
                     formData.append("message", messageInput.value.trim());
+                    console.log("formdata is", formData.values)
 
                     const response = await fetch("contact-handler.php", {
                         method: "POST",
@@ -384,5 +391,5 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             });
         }
-    });
+    // });
 
